@@ -5,7 +5,7 @@ resumes and compares them with job descriptions.
 
 ## Project Status
 
-Currently under development.
+The React landing page and navigation are available. Uploads, authentication, analysis and persistence are planned.
 
 ## Planned Features
 
@@ -33,7 +33,7 @@ Currently under development.
 
 - [x] Phase 1: Project Planning and Architecture
 - [x] Phase 2: Project Folder Structure
-- [ ] Phase 3: React Frontend Setup
+- [x] Phase 3: React Frontend Setup
 
 ## Author
 
@@ -41,3 +41,9 @@ B.Tech Computer Science and Engineering Student
 
 Developed as a full-stack AI/ML portfolio project.
 
+
+## Run locally
+
+See the [frontend setup guide](frontend/README.md) for local configuration,
+production builds and responsive checks. The landing page runs independently
+of Flask and MySQL.
