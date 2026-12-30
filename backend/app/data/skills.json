@@ -1,0 +1,240 @@
+{
+  "categories": {
+    "languages": {
+      "Python": [],
+      "Java": [],
+      "JavaScript": [
+        "JS",
+        "ECMAScript"
+      ],
+      "TypeScript": [
+        "TS"
+      ],
+      "C++": [
+        "cpp"
+      ],
+      "C#": [
+        "c sharp",
+        "csharp"
+      ],
+      "C": [],
+      "Go": [
+        "Golang"
+      ],
+      "Rust": [],
+      "PHP": [],
+      "Kotlin": [],
+      "Swift": [],
+      "Ruby": [],
+      "SQL": [],
+      "Scala": [],
+      "Dart": []
+    },
+    "frontend": {
+      "React": [
+        "React.js",
+        "ReactJS"
+      ],
+      "Angular": [
+        "Angular.js",
+        "AngularJS"
+      ],
+      "Vue": [
+        "Vue.js",
+        "VueJS"
+      ],
+      "HTML": [
+        "HTML5"
+      ],
+      "CSS": [
+        "CSS3"
+      ],
+      "Tailwind CSS": [
+        "Tailwind"
+      ],
+      "Next.js": [
+        "NextJS"
+      ],
+      "Redux": [],
+      "Bootstrap": []
+    },
+    "backend": {
+      "Node.js": [
+        "NodeJS",
+        "node js"
+      ],
+      "Express": [
+        "Express.js",
+        "ExpressJS"
+      ],
+      "Flask": [],
+      "Django": [],
+      "FastAPI": [],
+      "Spring Boot": [],
+      ".NET": [
+        "dotnet"
+      ],
+      "ASP.NET": [],
+      "REST APIs": [
+        "REST API",
+        "RESTful APIs"
+      ],
+      "GraphQL": []
+    },
+    "databases": {
+      "MySQL": [],
+      "PostgreSQL": [
+        "Postgres"
+      ],
+      "SQLite": [],
+      "Redis": [],
+      "MongoDB": [],
+      "Oracle Database": [],
+      "SQL Server": [],
+      "DynamoDB": []
+    },
+    "ai": {
+      "Machine Learning": [
+        "ML"
+      ],
+      "Natural Language Processing": [
+        "NLP"
+      ],
+      "Deep Learning": [],
+      "TensorFlow": [],
+      "PyTorch": [],
+      "scikit-learn": [
+        "sklearn"
+      ],
+      "Computer Vision": [],
+      "Generative AI": [
+        "GenAI"
+      ]
+    },
+    "data": {
+      "Data Analysis": [],
+      "Pandas": [],
+      "NumPy": [],
+      "Matplotlib": [],
+      "Tableau": [],
+      "Power BI": [],
+      "Excel": [],
+      "Spark": [
+        "Apache Spark"
+      ],
+      "Statistics": []
+    },
+    "cloud": {
+      "AWS": [
+        "Amazon Web Services"
+      ],
+      "Azure": [
+        "Microsoft Azure"
+      ],
+      "Google Cloud": [
+        "GCP"
+      ],
+      "Firebase": []
+    },
+    "devops": {
+      "Docker": [],
+      "Kubernetes": [
+        "K8s"
+      ],
+      "Terraform": [],
+      "Jenkins": [],
+      "GitHub Actions": [],
+      "CI/CD": [],
+      "Ansible": []
+    },
+    "security": {
+      "Cybersecurity": [],
+      "Network Security": [],
+      "OWASP": [],
+      "OAuth": [],
+      "JWT": []
+    },
+    "testing": {
+      "Pytest": [],
+      "Jest": [],
+      "JUnit": [],
+      "Selenium": [],
+      "Playwright": [],
+      "Unit Testing": [],
+      "Postman": []
+    },
+    "tools": {
+      "Git": [],
+      "GitHub": [],
+      "Linux": [],
+      "Jira": [],
+      "Figma": [],
+      "VS Code": [],
+      "Bash": []
+    },
+    "soft": {
+      "Communication": [
+        "communication skills"
+      ],
+      "Teamwork": [
+        "team work"
+      ],
+      "Leadership": [],
+      "Problem Solving": [
+        "problem-solving"
+      ],
+      "Collaboration": [],
+      "Time Management": [],
+      "Adaptability": [],
+      "Critical Thinking": []
+    }
+  },
+  "related": [
+    [
+      "React",
+      "Angular",
+      "Vue"
+    ],
+    [
+      "Python",
+      "Ruby"
+    ],
+    [
+      "Django",
+      "Flask",
+      "FastAPI"
+    ],
+    [
+      "MySQL",
+      "PostgreSQL",
+      "SQLite",
+      "SQL Server"
+    ],
+    [
+      "AWS",
+      "Azure",
+      "Google Cloud"
+    ],
+    [
+      "PyTorch",
+      "TensorFlow"
+    ],
+    [
+      "JavaScript",
+      "TypeScript"
+    ],
+    [
+      "Selenium",
+      "Playwright"
+    ],
+    [
+      "Java",
+      "Kotlin"
+    ],
+    [
+      "C++",
+      "C",
+      "C#"
+    ]
+  ]
+}
