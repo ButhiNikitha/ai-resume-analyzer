@@ -5,7 +5,7 @@
 - [x] 5 Flask and authentication
 - [x] 6 Document parsing
 - [ ] 7–10 Skill extraction, job analysis, matching and recommendations
-- [ ] 11 Database and migrations
+- [x] 11 Database and migrations
 - [ ] 12 Integration
 - [ ] 13 Testing
 - [ ] 14 Deployment and live checks

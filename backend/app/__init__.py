@@ -4,6 +4,7 @@ from werkzeug.exceptions import HTTPException
 
 from .config import settings
 from .extensions import db, jwt, limiter, migrate
+from .models import records
 from .routes.auth import auth
 
 
