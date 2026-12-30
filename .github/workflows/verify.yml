@@ -1,0 +1,67 @@
+name: Verify resume analyzer
+"on": [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+          MYSQL_DATABASE: ai_resume_analyzer
+          MYSQL_USER: resume_app
+          MYSQL_PASSWORD: ci-ephemeral-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PASSWORD: ci-ephemeral-only
+      LIVE_API: "1"
+      PYTHON_EXE: python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Backend
+        working-directory: backend
+        run: |
+          python setup_env.py
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -m pytest -q
+          flask --app app db upgrade
+          flask --app app db check
+          waitress-serve --listen=127.0.0.1:5000 run:app &
+          curl -fsS --retry 10 --retry-connrefused http://localhost:5000/api/v1/health
+      - name: Frontend and integration
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint -- --deny-warnings
+          npm run build
+          npx playwright install --with-deps chromium
+          npx playwright test
+          npx --yes newman@6.2.3 run ../postman/Resume.postman_collection.json
+      - name: Build deployment image
+        run: docker build -t resume-analyzer .
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.ENABLE_DEPLOY == 'true'
+    needs: integration
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Trigger configured Render service
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: curl --fail --silent --show-error --output /dev/null --request POST "$HOOK"

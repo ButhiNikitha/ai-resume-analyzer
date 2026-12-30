@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: ai-resume-analyzer
+    runtime: docker
+    plan: starter
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/v1/health
+    preDeployCommand: flask --app app db upgrade
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        value: ai_resume_analyzer
+      - key: DB_USER
+        value: resume_app
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_CA
+        value: /etc/secrets/ca.pem
