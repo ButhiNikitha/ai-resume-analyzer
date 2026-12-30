@@ -9,7 +9,9 @@ from .skills import ALIASES, PATTERN, related
 
 
 def normalize(text):
-    return PATTERN.sub(lambda m: " " + ALIASES[m.group().casefold()].replace(" ", "_") + " ", text)
+    def canonical(match):
+        return " " + ALIASES[match.group().casefold()].replace(" ", "_") + " "
+    return PATTERN.sub(canonical, text)
 
 
 def bounded(value):

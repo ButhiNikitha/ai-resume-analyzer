@@ -85,4 +85,4 @@ logs/
 # Temporary files
 *.tmp
 *.temp
-
+backend/public/

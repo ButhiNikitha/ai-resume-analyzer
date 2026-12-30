@@ -91,6 +91,13 @@ export function Report({ advice }) {
         {value != null && <meter min="0" max="100" value={value} aria-label={name} />}
       </div>)}
       <p>{report.explanation}</p>
+      <details>
+        <summary>How this comparison works</summary>
+        <p>Required skill coverage counts exact matches after alias normalization. TF-IDF compares weighted word patterns using cosine similarity. Preferred and related skills receive no direct coverage credit.</p>
+        <p>Skill recognition uses a limited dictionary. Check the results against the original posting.</p>
+        {report.requirements?.qualifications && <p>Qualifications - {report.requirements.qualifications}</p>}
+        {report.requirements?.experience && <p>Experience - {report.requirements.experience}</p>}
+      </details>
       {Object.entries(report.groups).map(([name, items]) => <section key={name}>
         <h3>{name}</h3><p>{items.join(', ') || 'None identified'}</p>
       </section>)}

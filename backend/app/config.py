@@ -11,8 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 def settings():
     load_dotenv(ROOT / ".env")
     env = os.environ
-    prod = env.get("APP_ENV") == "production"
+    if env.get("APP_ENV") not in {"development", "production", "testing"}:
+        raise RuntimeError("Set APP_ENV explicitly.")
+    prod = env["APP_ENV"] == "production"
     origin = env["FRONTEND_URL"]
+    if prod and (not env.get("DB_PASSWORD") or env["DB_PASSWORD"].startswith("replace")):
+        raise RuntimeError("Configure a database password.")
     if prod and (not origin.startswith("https://") or env.get("FLASK_DEBUG") != "0"):
         raise RuntimeError("Production requires HTTPS and FLASK_DEBUG=0.")
     keys = [env["SECRET_KEY"], env["JWT_SECRET_KEY"]]
@@ -27,6 +31,7 @@ def settings():
                                    "ssl_verify_identity": True}
     limit = min(5, int(env.get("MAX_UPLOAD_SIZE_MB", 5))) * 1024 ** 2
     return dict(
+        PRODUCTION=prod,
         SECRET_KEY=keys[0], JWT_SECRET_KEY=keys[1], FRONTEND_URL=origin,
         SQLALCHEMY_DATABASE_URI=url, SQLALCHEMY_ENGINE_OPTIONS=options,
         JWT_TOKEN_LOCATION=["cookies"], JWT_COOKIE_SECURE=prod, JWT_COOKIE_SAMESITE="Lax",

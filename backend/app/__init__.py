@@ -1,4 +1,6 @@
-from flask import Flask, abort, request
+from pathlib import Path
+
+from flask import Flask, abort, request, send_from_directory
 from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 
@@ -29,7 +31,18 @@ def create_app(overrides=None):
 
     @app.after_request
     def private(response):
-        response.headers["Cache-Control"] = "no-store"
+        response.headers["Cache-Control"] = (
+            "public, max-age=31536000, immutable"
+            if request.path.startswith("/assets/") and response.status_code == 200 else "no-store"
+        )
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["X-Frame-Options"] = "DENY"
+        if app.config["PRODUCTION"]:
+            response.headers["Strict-Transport-Security"] = "max-age=31536000"
+            response.headers["Content-Security-Policy"] = (
+                "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+                "object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+            )
         response.headers["X-Content-Type-Options"] = "nosniff"
         return response
 
@@ -47,5 +60,14 @@ def create_app(overrides=None):
     def health():
         db.session.execute(db.text("SELECT 1"))
         return {"status": "ok"}
+
+    public = Path(app.root_path).parent / "public"
+    if public.is_dir():
+        @app.get("/")
+        @app.get("/<path:path>")
+        def frontend(path=""):
+            if path == "api" or path.startswith("api/"):
+                abort(404)
+            return send_from_directory(public, path if path.startswith("assets/") else "index.html")
 
     return app

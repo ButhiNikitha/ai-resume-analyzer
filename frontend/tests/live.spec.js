@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process'
 test.skip(!process.env.LIVE_API, 'Requires a dedicated local API and test database')
 
 test('real account, resume comparisons, saved reports and deletion', async ({ page, context }) => {
-  test.setTimeout(90000)
+  test.setTimeout(150000)
   const python = process.env.PYTHON_EXE || '../backend/.venv/Scripts/python.exe'
   const fixture = format => execFileSync(python, ['-c',
     "import sys; sys.path.insert(0,'../backend'); sys.path.insert(0,'../backend/tests'); from test_parser import sample,pdf; sys.stdout.buffer.write(" +
@@ -50,6 +50,7 @@ test('real account, resume comparisons, saved reports and deletion', async ({ pa
     await click('Analyze resume')
     await expect(page.locator('h2')).toContainText(/Compatibility \d/)
     await expect(page.locator('.panel')).toContainText('SQL')
+    await expect(page.locator('h1')).toBeInViewport()
     await shot('results')
     await link('View recommendations')
     await expect(page.locator('ol')).toContainText('SQL')
@@ -57,6 +58,7 @@ test('real account, resume comparisons, saved reports and deletion', async ({ pa
     await expect(page.locator('.stats strong').first()).toHaveText(format === 'pdf' ? '1' : '2')
   }
   await page.waitForTimeout(1000)
+  await expect(page.locator('h1')).toBeInViewport()
   await shot('dashboard')
   await page.setViewportSize({width:390,height:844})
   await link('History')

@@ -16,6 +16,10 @@ def parse_job(fields):
         line = line.strip(" •-*\t")
         if not line:
             continue
+        if ":" in line and not line.endswith(":"):
+            heading = line.partition(":")[0]
+            if REQUIRED.search(heading) or PREFERRED.search(heading):
+                section = None
         if line.endswith(":") or line.lower() in ("requirements", "required skills", "preferred skills"):
             section = preferred if PREFERRED.search(line) else required if REQUIRED.search(line) else None
         for phrase in re.split(r"[;!?]|\.\s+|,\s*(?=(?:but |and )?(?:preferred|required|optional)\b)|\s+but\s+", line):
