@@ -1,0 +1,86 @@
+import { test, expect } from '@playwright/test'
+import { randomUUID } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+
+test.skip(!process.env.LIVE_API, 'Requires a dedicated local API and test database')
+
+test('real account, resume comparisons, saved reports and deletion', async ({ page, context }) => {
+  test.setTimeout(90000)
+  const python = process.env.PYTHON_EXE || '../backend/.venv/Scripts/python.exe'
+  const fixture = format => execFileSync(python, ['-c',
+    "import sys; sys.path.insert(0,'../backend'); sys.path.insert(0,'../backend/tests'); from test_parser import sample,pdf; sys.stdout.buffer.write(" +
+    (format === 'pdf' ? "pdf('Python developer building Flask APIs')" : 'sample()') + ')'])
+  const email = randomUUID() + '@example.org'
+  const password = randomUUID()
+  const click = name => page.getByRole('button', { name, exact:true }).click()
+  const link = name => page.getByRole('link', { name, exact:true }).first().click()
+  const fill = (name, value) => page.locator('form [name=' + name + ']').fill(value)
+  const shot = async name => {
+    if (process.env.SCREENSHOTS) await page.screenshot({ path: '../docs/screenshots/' + name + '.png' })
+  }
+  page.on('dialog', d => d.accept())
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('/register')
+  await fill('name', 'Sample Student')
+  await fill('email', email)
+  await fill('password', password)
+  await fill('confirm', password)
+  await click('Create account')
+  await expect(page).toHaveURL(/dashboard$/)
+  await click('Log out')
+  await expect(page).toHaveURL(/login$/)
+  await fill('email', email)
+  await fill('password', password)
+  await click('Log in')
+  await expect(page).toHaveURL(/dashboard$/)
+  await context.clearCookies({ name: 'access_token_cookie' })
+  await page.reload()
+  await expect(page.getByText('No matching reports yet.')).toBeVisible()
+  for (const format of ['pdf','docx']) {
+    await link('Upload')
+    await page.locator('input[type=file]').setInputFiles({
+      name:'sample.' + format, mimeType:'application/octet-stream', buffer:fixture(format)
+    })
+    await click('Continue to job details')
+    await expect(page.locator('details')).toContainText('Python')
+    await fill('title', format === 'pdf' ? 'API Developer' : 'Full Stack Developer')
+    await fill('company', 'Example Labs')
+    await fill('description', 'Required: Python, Flask, React, SQL. Preferred: Docker.')
+    await click('Analyze resume')
+    await expect(page.locator('h2')).toContainText(/Compatibility \d/)
+    await expect(page.locator('.panel')).toContainText('SQL')
+    await shot('results')
+    await link('View recommendations')
+    await expect(page.locator('ol')).toContainText('SQL')
+    await link('Dashboard')
+    await expect(page.locator('.stats strong').first()).toHaveText(format === 'pdf' ? '1' : '2')
+  }
+  await page.waitForTimeout(1000)
+  await shot('dashboard')
+  await page.setViewportSize({width:390,height:844})
+  await link('History')
+  await page.getByLabel('Search jobs').fill('Full Stack')
+  await expect(page.getByText('Delete report')).toHaveCount(1)
+  await shot('mobile-history')
+  await click('Delete report')
+  await expect(page.getByText('Delete report')).toHaveCount(1)
+  await expect(page.getByText('Full Stack Developer Example Labs')).toHaveCount(0)
+  const remove = page.getByRole('button', { name: 'Delete resume' })
+  await remove.first().click()
+  await expect(remove).toHaveCount(1)
+  await remove.first().click()
+  await expect(page.getByText('No saved resumes.')).toBeVisible()
+  await expect(page.getByText('No matching reports yet.')).toBeVisible()
+  await link('Profile')
+  await fill('name', 'Updated Student')
+  await click('Save changes')
+  await expect(page.getByText('Profile saved.')).toBeVisible()
+  await fill('current', password)
+  await fill('password', randomUUID())
+  await click('Update password')
+  await expect(page.getByText(/Password changed/)).toBeVisible()
+  await click('Log out')
+  await expect(page).toHaveURL(/login$/)
+  expect(errors).toEqual([])
+})

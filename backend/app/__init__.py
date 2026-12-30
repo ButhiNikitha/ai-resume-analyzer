@@ -4,7 +4,7 @@ from werkzeug.exceptions import HTTPException
 
 from .config import settings
 from .extensions import db, jwt, limiter, migrate
-from .models import records
+from .routes.reports import reports
 from .routes.auth import auth
 
 
@@ -19,6 +19,7 @@ def create_app(overrides=None):
     origin = app.config["FRONTEND_URL"]
     CORS(app, resources={r"/api/v1/.*": {"origins": [origin]}}, supports_credentials=True,
          allow_headers=["Content-Type", "X-CSRF-TOKEN"])
+    app.register_blueprint(reports, url_prefix="/api/v1")
     app.register_blueprint(auth, url_prefix="/api/v1")
 
     @app.before_request
