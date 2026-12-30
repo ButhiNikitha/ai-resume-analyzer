@@ -9,7 +9,7 @@
 - [x] 12 Integration
 - [x] 13 Local regression checks
 - [ ] 14 Deployment and live checks
-- [ ] 15 Portfolio documentation
+- [x] 15 Portfolio documentation
 
 ## Evidence and remaining checks
 
