@@ -183,14 +183,13 @@ function Home() {
             with AI-powered resume analysis.
           </p>
 
-          <Button href="/#features" variant="secondary">
-            Explore Our Features
+          <Button href="/upload" variant="secondary">
+            Analyze resume
             <ArrowRight size={18} aria-hidden="true" />
           </Button>
 
           <p className="development-note">
-            Resume analysis functionality is currently
-            under development.
+            Sign in to save and revisit your reports.
           </p>
 
         </div>

@@ -1,9 +1,11 @@
+import { useAuth } from '../../context/session'
 import { useState } from 'react'
 import { FileSearch, Menu, X, ArrowRight } from 'lucide-react'
 import Button from '../common/Button'
 import '../../styles/layout.css'
 
 function Navbar() {
+  const { user } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
 
   const closeMenu = () => {
@@ -54,11 +56,12 @@ function Navbar() {
 
           <a href="/#how-it-works" onClick={closeMenu}>How It Works</a>
 
+          {!user && <a href="/login" onClick={closeMenu}>Log in</a>}
           <Button
-            href="/#get-started"
+            href={user ? '/dashboard' : '/register'}
             onClick={closeMenu}
           >
-            Get Started
+            {user ? 'Dashboard' : 'Get Started'}
             <ArrowRight size={17} aria-hidden="true" />
           </Button>
         </nav>
